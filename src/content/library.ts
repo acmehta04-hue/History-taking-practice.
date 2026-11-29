@@ -660,6 +660,83 @@ export const library: LibraryCard[] = [
       'MHRA topiramate Pregnancy Prevention Programme (2024)',
     ],
   },
+  {
+    id: 'psychosis',
+    title: 'Psychosis: assess, find the cause, refer',
+    kicker: 'Psychiatry',
+    specialtyId: 'psych',
+    minutes: 4,
+    blocks: [
+      {
+        heading: 'Assess',
+        points: [
+          'Hallucinations: which sense? Auditory suggests primary psychosis; visual, tactile or olfactory suggests an organic cause.',
+          'First-rank symptoms: third-person voices or running commentary, thought insertion, withdrawal or broadcasting, passivity, delusional perception.',
+          'Delusions: persecutory, reference, grandiose; mood (mania, depression); confusion and fluctuation (delirium, Lewy body dementia).',
+          'Risk: suicide, command hallucinations, named targets, dependants, self-neglect. Insight.',
+        ],
+      },
+      {
+        heading: 'Find the cause',
+        points: [
+          'Organic: delirium, alcohol or drug withdrawal, stimulants, cannabis, steroids, levodopa, epilepsy, thyroid, HIV, syphilis, dementia.',
+          'Mood: mania, psychotic depression, postpartum psychosis.',
+          'Primary: schizophrenia (symptoms for at least 1 month), delusional disorder.',
+        ],
+      },
+      {
+        heading: 'Treat',
+        points: [
+          'First episode: urgent referral to Early Intervention in Psychosis; don’t start an antipsychotic in primary care without a psychiatrist.',
+          'Offer an oral antipsychotic with CBT for psychosis and family intervention; take physical health baselines first.',
+          'Treatment-resistant (two failed adequate trials): clozapine, with blood monitoring.',
+          'Postpartum psychosis: same-day perinatal or crisis assessment, mother and baby unit.',
+          'Lewy body dementia: avoid antipsychotics (severe sensitivity); cholinesterase inhibitor first line.',
+        ],
+      },
+    ],
+    verify: ['NICE CG178 Psychosis and schizophrenia in adults', 'NICE CG192 Antenatal and postnatal mental health', 'NICE NG97 Dementia'],
+  },
+  {
+    id: 'alcohol-withdrawal',
+    title: 'Alcohol withdrawal and Wernicke’s',
+    kicker: 'Acute medicine',
+    specialtyId: 'psych',
+    minutes: 3,
+    blocks: [
+      {
+        heading: 'Timeline after the last drink',
+        points: [
+          '6–12 hours: tremor, sweating, anxiety, nausea.',
+          '12–24 hours: alcoholic hallucinosis.',
+          '24–48 hours: withdrawal seizures.',
+          '48–72 hours: delirium tremens: confusion, hallucinations, autonomic overactivity. A medical emergency.',
+        ],
+      },
+      {
+        heading: 'Treat',
+        points: [
+          'Benzodiazepine: chlordiazepoxide by a fixed reducing or symptom-triggered regimen (CIWA-Ar); lorazepam if there is liver failure.',
+          'Delirium tremens: oral lorazepam first; parenteral lorazepam, or haloperidol or olanzapine, if it persists.',
+          'IV Pabrinex before any glucose if Wernicke’s is possible; then oral thiamine.',
+          'Replace magnesium, potassium and phosphate; fluids; look for infection and head injury.',
+          'Later: alcohol liaison, relapse prevention (acamprosate, naltrexone, disulfiram).',
+        ],
+      },
+      {
+        heading: 'Wernicke’s encephalopathy',
+        points: [
+          'Confusion, ataxia, eye signs (nystagmus, ophthalmoplegia). The full triad is often absent.',
+          'Untreated, it leads to Korsakoff’s syndrome: amnesia and confabulation.',
+        ],
+      },
+    ],
+    verify: [
+      'NICE CG100 Alcohol-use disorders: physical complications',
+      'NICE CG115 Alcohol-use disorders: dependence',
+      'BNF: Pabrinex, chlordiazepoxide',
+    ],
+  },
 ];
 
 export const libraryById = Object.fromEntries(library.map((c) => [c.id, c]));

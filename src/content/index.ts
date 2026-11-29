@@ -5,6 +5,7 @@ import { drugDrills, drugProfiles } from './drugs';
 import { library, libraryById } from './library';
 import { abdominalPain } from './presentations/abdominal-pain';
 import { changeBowelHabit } from './presentations/change-bowel-habit';
+import { hallucinations } from './presentations/hallucinations';
 import { headache } from './presentations/headache';
 import { lowMood } from './presentations/low-mood';
 import { palpitations } from './presentations/palpitations';
@@ -33,7 +34,7 @@ export { library, libraryById, areaDrills, areaDrillFor, spotDrillFor, drugDrill
 export const specialties: Specialty[] = areas;
 
 /** Hand-written presentations: full history drills with scripted patients */
-export const presentations: Presentation[] = [abdominalPain, changeBowelHabit, palpitations, lowMood, headache];
+export const presentations: Presentation[] = [abdominalPain, changeBowelHabit, palpitations, lowMood, headache, hallucinations];
 
 /** Deep dives: a UKMLA condition walked from history to prescribing */
 export const deepDives: Presentation[] = [depressionDive];
