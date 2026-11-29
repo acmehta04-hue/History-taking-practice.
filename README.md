@@ -4,7 +4,7 @@ History-taking practice for UK medical students. You drill **one block of a hist
 
 - **Rep:** one patient, one block of the history. Example: the HPC for a 22-year-old with abdominal pain.
 - **Set:** 3 reps of the same block with 3 different patients, followed by feedback: what you missed, how to ask it, the ideal flow, and teaching cards.
-- **Levels:** L1 Guided (suggested questions) → L2 Prompted (framework progress + hints) → L3 Independent (blank page and a clock). Score at least 80% accuracy and 80% independence to move up; under 50% accuracy moves you down.
+- **Levels:** L1 Guided → L2 Prompted → L3 Independent. In a history, Guided shows suggested questions, Prompted shows framework progress and hints, and Independent is a blank page and a clock. For differentials, investigations, management and viva answers, Guided is a **multiple-choice quiz** (tick, check, and see why each option is right, missed or wrong), and Prompted and Independent are a **chat with the examiner** (feedback on each point at Prompted; the examiner just listens at Independent). Move up with 80% accuracy and 80% independence (80% in a Guided quiz); under 50% accuracy moves you down.
 - **Points:** combine accuracy, independence, level, speed and red flags. See `src/engine/scoring.ts`.
 - **Stages:** the work gets harder as you go. Set 1 **Foundation** uses classic patients. Set 2 **Application** makes you commit to a diagnosis and defend it after each history. Set 3+ **Challenge** brings the hardest patients first, 25% less time, the must-not-miss diagnosis, and a twist (new information) to re-think. See `src/engine/stages.ts`.
 - **Combined drills:** once each block reaches L2, chain blocks on one patient: HPC + Systems, PPH + DH, DH + FH/SH, Ddx → Ix → Mx, then the full station.
@@ -22,7 +22,7 @@ It runs on iPhone, Android and the web from one codebase (Expo + React Native).
 
 > Educational tool for medical students, not clinical advice. Content must be checked by a clinician before release — see `docs/CONTENT_GUIDE.md`.
 
-## What's in v0.4
+## What's in v0.5
 
 | Full history drills | Patients | Drills |
 | --- | --- | --- |
@@ -30,6 +30,8 @@ It runs on iPhone, Android and the web from one codebase (Expo + React Native).
 | Change in bowel habit | Colorectal cancer, IBS, coeliac disease | HPC · Systems · Background · Ddx · Ix · Mx · Viva · Robert’s journey |
 | Palpitations | Graves', AF + amiodarone thyrotoxicosis, SVT | HPC · Systems · DH · FH/SH · Ddx · Ix · Mx · Viva |
 | Low mood | New depression, SSRI non-adherence, bipolar depression | HPC · Risk · PPH · DH · Ddx · Ix · Mx · Viva |
+| Headache (neuro) | Migraine with aura on the pill, subarachnoid haemorrhage, GCA, IIH | HPC · Red flags · Background · Ddx · Ix · Mx · Viva |
+| Hallucinations and psychosis | First-episode schizophrenia, delirium tremens, postpartum psychosis, Lewy body dementia | HPC · Risk · Background · Ddx · Ix · Mx · Viva |
 | **Deep dive: depression** | Laura, Michael, Tom, plus Jade (19) and Arthur (74) for prescribing | Why? · Ladder · Counsel · PSA |
 
 | Syllabus | |
@@ -38,10 +40,10 @@ It runs on iPhone, Android and the web from one codebase (Expo + React Native).
 | Presentations | 131, each with its causes and a spot-the-cause drill |
 | Conditions | 427, each with a classic picture and confirming tests |
 | Investigations | 176 |
-| Drug drills | Warfarin, metformin, levothyroxine, prednisolone, methotrexate, alendronic acid (viva · counsel · prescribe) |
+| Drug drills | Warfarin, metformin, levothyroxine, prednisolone, methotrexate, alendronic acid, lithium, sodium valproate (viva · counsel · prescribe) |
 | Drugs to know | 117 listed |
 
-There are also nearly 90 viva questions with examiner follow-ups (52 on patients, 36 on drugs), and 15 teaching cards, including NEWS2 and change in bowel habit.
+There are also about 125 viva questions with examiner follow-ups (76 on patients, 48 on drugs), and 19 teaching cards, including NEWS2, headache red flags, migraine, psychosis and alcohol withdrawal.
 
 ## Run it (no coding experience needed)
 

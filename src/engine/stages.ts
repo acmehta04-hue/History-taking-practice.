@@ -28,6 +28,7 @@ export function wrongLabelFor(section: SectionDef): string {
   if (section.wrongLabel) return section.wrongLabel;
   if (section.id === 'ddx' || section.id === 'sprint') return 'Doesn’t fit';
   if (section.id === 'ix') return 'Not needed here';
+  if (section.id === 'prescribe') return 'Wrong for this patient';
   return 'Not first line';
 }
 

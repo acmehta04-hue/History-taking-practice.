@@ -323,7 +323,7 @@ function ChatPanel({
             value={input}
             onChangeText={setInput}
             onSubmitEditing={send}
-            placeholder={placeholder ?? (single ? 'Your answer, then why' : 'e.g. FBC — anaemia from blood loss')}
+            placeholder={placeholder ?? (single ? 'Your answer, then why' : 'One point per message')}
             placeholderTextColor={t.inkFaint}
             returnKeyType="send"
             submitBehavior="submit"

@@ -85,6 +85,15 @@ Add the profile to `drugs/index.ts`, and make sure its id is in `catalogue/drugs
 
 **Writing labels:** the matcher only looks at the words before the first “to / for / if / because / as / :” in a line. Put the key term first: “Post-exposure prophylaxis if not immune”, not “If not immune: post-exposure prophylaxis”.
 
+## The Guided quiz
+
+At Guided level every reasoning block (differentials, investigations, management, prescribing) and every viva question is a multiple-choice quiz: the model answer's items plus wrong options, shuffled. Each wrong option ticked costs a core item's worth of accuracy, so ticking everything fails.
+
+- Every quiz needs **at least 3 wrong options** per patient per block. A test enforces it, and checks that ticking everything scores under 80%.
+- Wrong options come from two places. `distractors` on the case are also used to judge typed answers in the chat, so they must be clearly wrong *and* their patterns specific (a distractor pattern is checked against the whole line before the model answer). Options that are only right or wrong in a quiz go in `src/content/quiz.ts` (label and reason only); they are never used to judge typed answers.
+- Each wrong option needs a `whyNot` that teaches: why it doesn't fit *this* patient.
+- A quiz option must never be one of the model answers. The tests check the labels.
+
 ## Weights
 
 | Weight | Meaning | Score weight |
