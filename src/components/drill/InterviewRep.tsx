@@ -30,9 +30,11 @@ const PURPOSES: Purpose[] = ['exclude', 'risk', 'severity'];
  *  counsel   — the student explains a treatment; the patient acknowledges and asks back.
  * With section.tagPurpose, the student also tags each new question: exclude / risk factor / severity.
  *
- *  L1 Guided      — every framework item on screen + suggested questions or statements
+ *  L1 Guided      — every framework item + suggested questions or statements
  *  L2 Prompted    — progress per framework group + hints
  *  L3 Independent — only a count; hints cost points
+ * At L1 and L2 the framework and suggestions start hidden. Showing them caps the
+ * rep's independence at 50% (HELP_INDEPENDENCE_CAP), even if they are hidden again.
  */
 export function InterviewRep({
   section,
@@ -71,6 +73,14 @@ export function InterviewRep({
   const [pendingTag, setPendingTag] = useState<string[] | null>(null);
   const [tags, setTags] = useState<Record<string, Purpose>>({});
   const [tagNote, setTagNote] = useState<{ ok: boolean; lines: string[] } | null>(null);
+  // the framework and suggestions start hidden; once shown, the rep's independence is capped
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [helpShown, setHelpShown] = useState(false);
+  const canHelp = level < 3;
+  const showHelp = () => {
+    setHelpOpen(true);
+    setHelpShown(true);
+  };
   const counselState = useRef<CounselState>(initialCounselState);
   const scroller = useRef<ScrollViewInstance>(null);
 
@@ -170,6 +180,7 @@ export function InterviewRep({
       unmatched,
       distractors,
       transcript,
+      helpShown,
     });
     onDone({ ...result, sectionId: section.id, cards: cardResults(extras, extraCovered), tags: section.tagPurpose ? tags : undefined });
   };
@@ -223,8 +234,37 @@ export function InterviewRep({
             </Txt>
           ) : null}
 
-          {/* Framework aid */}
-          {level === 1 ? (
+          {/* Framework aid: hidden until the student asks for it */}
+          {canHelp ? (
+            <Row gap={space.sm} style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
+              <Txt style={[type.small, { flex: 1, minWidth: 180 }]} color="faint">
+                {helpOpen
+                  ? 'Help shown: independence is capped at 50% for this rep.'
+                  : helpShown
+                    ? `Help hidden again (independence stays capped at 50%) · ${turns} ${counsel ? 'turn' : 'question'}${turns === 1 ? '' : 's'}`
+                    : `Framework and suggestions hidden · ${turns} ${counsel ? 'turn' : 'question'}${turns === 1 ? '' : 's'}`}
+              </Txt>
+              <Button
+                label={helpOpen ? 'Hide help' : 'Show help'}
+                icon={helpOpen ? 'eye-off-outline' : 'eye-outline'}
+                variant="secondary"
+                small
+                onPress={() => (helpOpen ? setHelpOpen(false) : showHelp())}
+              />
+            </Row>
+          ) : null}
+          {!canHelp ? (
+            <Txt style={type.small} color="faint">
+              Independent mode · {turns} {counsel ? 'turn' : 'question'}
+              {turns === 1 ? '' : 's'}
+            </Txt>
+          ) : !helpOpen ? (
+            !helpShown ? (
+              <Txt style={type.small} color="faint">
+                Showing help caps independence at 50% for this rep.
+              </Txt>
+            ) : null
+          ) : level === 1 ? (
             <Row gap={6} style={{ flexWrap: 'wrap' }}>
               {items.map((i) => (
                 <Chip
@@ -241,12 +281,7 @@ export function InterviewRep({
                 <Chip key={g} label={`${g} ${v.done}/${v.total}`} tone={v.done === v.total ? 'good' : undefined} />
               ))}
             </Row>
-          ) : (
-            <Txt style={type.small} color="faint">
-              Independent mode · {turns} {counsel ? 'turn' : 'question'}
-              {turns === 1 ? '' : 's'}
-            </Txt>
-          )}
+          ) : null}
 
           {/* Transcript */}
           <View style={{ gap: space.sm }}>
@@ -331,7 +366,7 @@ export function InterviewRep({
               ) : null}
             </View>
           ) : null}
-          {level === 1 && suggestions.length && !pendingTag ? (
+          {level === 1 && helpOpen && suggestions.length && !pendingTag ? (
             <View style={{ gap: 6 }}>
               {suggestions.slice(0, 2).map((s) => (
                 <Pressable

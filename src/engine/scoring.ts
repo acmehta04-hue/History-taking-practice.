@@ -33,7 +33,12 @@ export interface ScoreInput {
   distractorsPicked?: number;
   /** Multiple-choice quiz: each wrong option ticked costs a core item's worth of accuracy, so "tick everything" fails */
   quiz?: boolean;
+  /** Upper limit on independence, e.g. after the student showed the hidden framework and suggestions */
+  independenceCap?: number;
 }
+
+/** Showing the hidden framework and suggested questions in a history caps that rep's independence */
+export const HELP_INDEPENDENCE_CAP = 0.5;
 
 export interface RepScore {
   /** 0–1: weighted share of the model answer covered, regardless of help */
@@ -55,7 +60,7 @@ const clamp = (n: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
  * In a quiz, each wrong option ticked also takes a core item's worth off accuracy.
  */
 export function scoreRep(input: ScoreInput): RepScore {
-  const { items, covered, level, durationSec, targetSeconds, distractorsPicked = 0, quiz = false } = input;
+  const { items, covered, level, durationSec, targetSeconds, distractorsPicked = 0, quiz = false, independenceCap = 1 } = input;
 
   let max = 0;
   let raw = 0;
@@ -82,7 +87,7 @@ export function scoreRep(input: ScoreInput): RepScore {
 
   if (quiz) raw = Math.max(0, raw - WEIGHT_VALUE.core * distractorsPicked);
   const accuracy = max > 0 ? raw / max : 0;
-  const independence = indepDen > 0 ? indepNum / indepDen : 0;
+  const independence = Math.min(indepDen > 0 ? indepNum / indepDen : 0, independenceCap);
   const speedBonus = accuracy >= 0.6 && targetSeconds > 0 ? Math.round(10 * clamp(1 - durationSec / targetSeconds)) : 0;
 
   const base = 100 * accuracy * (0.5 + 0.5 * independence) * LEVEL_MULTIPLIER[level];

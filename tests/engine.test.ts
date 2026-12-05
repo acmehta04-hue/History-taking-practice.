@@ -20,7 +20,7 @@ import { casesForSet, extraQuestions, pickCasesForStage, stageFor, synthesisQues
 import { casesForDrill, checklistFor, findQuestion, getDrill, presentationById, presentations } from '../src/content';
 import { counselTurn, initialCounselState } from '../src/engine/counsel';
 import { cardResults, dueCards, gradeCard, questionScores } from '../src/engine/flashcards';
-import { scoreRep } from '../src/engine/scoring';
+import { HELP_INDEPENDENCE_CAP, scoreRep } from '../src/engine/scoring';
 import { bloodFlag, news2 } from '../src/engine/news2';
 import { ecgTrace, measuredRate } from '../src/engine/ecg';
 
@@ -183,6 +183,22 @@ describe('progression', () => {
     assert.equal(nextLevel(2, 0.7, 0.9), 2);
     assert.equal(nextLevel(3, 0.4, 1), 2);
     assert.equal(nextLevel(3, 0.95, 1), 3);
+  });
+  it('showing the hidden help caps independence, and so points', () => {
+    const items = [
+      { id: 'a', weight: 'core' as const },
+      { id: 'b', weight: 'redflag' as const },
+    ];
+    const covered = { a: { method: 'typed' as const }, b: { method: 'typed' as const } };
+    const base = { items, covered, level: 1 as const, durationSec: 0, targetSeconds: 0 };
+    const free = scoreRep(base);
+    const capped = scoreRep({ ...base, independenceCap: HELP_INDEPENDENCE_CAP });
+    assert.equal(free.independence, 1);
+    assert.equal(capped.independence, 0.5);
+    assert.equal(capped.accuracy, 1);
+    assert.ok(capped.points < free.points);
+    // a capped set can't fade guidance, however accurate
+    assert.equal(nextLevel(1, 1, capped.independence), 1);
   });
   it('in a quiz, ticking every option is not full marks', () => {
     const items = [

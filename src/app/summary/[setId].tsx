@@ -234,7 +234,8 @@ function RepCard({ r, sections, stage, c, index }: { r: RepResult; sections: Sec
             </Txt>
             <Txt style={type.heading}>{c.diagnosis}</Txt>
             <Txt style={type.small} color="soft">
-              {pct(r.accuracy)} accuracy{isQuiz({ sections }, r.level) ? '' : ` · ${pct(r.independence)} independent`} · {r.points} pts
+              {pct(r.accuracy)} accuracy{isQuiz({ sections }, r.level) ? '' : ` · ${pct(r.independence)} independent`}
+              {r.helpShown ? ' (help shown)' : ''} · {r.points} pts
             </Txt>
           </View>
           <Icon name={open ? 'chevron-up' : 'chevron-down'} />

@@ -47,6 +47,8 @@ export interface RepResult {
   cards?: { qid: string; accuracy: number }[];
   /** Purpose tags the student chose, by item id (deep dive history sets) */
   tags?: Record<string, string>;
+  /** The student showed the hidden framework and suggestions, so independence was capped at 50% */
+  helpShown?: boolean;
 }
 
 export interface SetResult {
@@ -156,9 +158,10 @@ export const useStore = create<AppState>()(
     {
       name: 'history-drills-v1',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 3,
+      version: 4,
       // v1 → v2: sets gained a challenge stage; calendar events added
       // v2 → v3: viva flashcards
+      // v3 → v4: reps can record helpShown (optional; older reps simply lack it, nothing to convert)
       migrate: (persisted, version) => {
         const st = (persisted ?? {}) as Partial<AppState>;
         if (version < 2) {

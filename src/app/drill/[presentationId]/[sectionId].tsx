@@ -16,8 +16,8 @@ type Phase = 'intro' | 'rep' | 'repDone';
 /** What each level looks like: history reps are a patient interview, reasoning reps a quiz then a chat */
 const LEVEL_COPY = {
   interview: {
-    1: 'Guided: the framework and suggested questions are on screen. Tapping a suggestion earns half credit.',
-    2: 'Prompted: progress per framework group, plus hints when you need them.',
+    1: 'Guided: the framework and suggested questions are hidden until you tap Show help. Showing them caps independence at 50% for that rep.',
+    2: 'Prompted: hints when you need them. Framework progress is hidden until you tap Show help, which caps independence at 50%.',
     3: 'Independent: a blank page and the clock. Hints still exist, but they cost points.',
   },
   reasoning: {
@@ -199,7 +199,11 @@ export default function DrillScreen() {
           </Ring>
           <Txt style={type.title}>+{r.points} pts</Txt>
           <Row gap={6} style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-            {isQuiz(drill, level) ? <Chip label="Quiz" /> : <Chip label={`Independence ${pct(r.independence)}`} />}
+            {isQuiz(drill, level) ? (
+              <Chip label="Quiz" />
+            ) : (
+              <Chip label={`Independence ${pct(r.independence)}${r.helpShown ? ' · help shown' : ''}`} />
+            )}
             <Chip label={`Time ${mmss(r.durationSec)}`} />
             {r.speedBonus ? <Chip label={`Speed +${r.speedBonus}`} tone="accent" /> : null}
             {r.redFlagsMissed.length ? (

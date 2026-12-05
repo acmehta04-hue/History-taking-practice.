@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import type { AssistLevel, SectionKind, Weight } from '../../content/types';
-import { type Coverage, scoreRep, type ScorableItem } from '../../engine/scoring';
+import { type Coverage, HELP_INDEPENDENCE_CAP, scoreRep, type ScorableItem } from '../../engine/scoring';
 import type { EntryLine, RepResult, TranscriptLine } from '../../store';
 
 export function tap() {
@@ -67,6 +67,8 @@ export function buildRepResult(args: {
   entries?: EntryLine[];
   /** Answers were picked from a multiple-choice quiz */
   quiz?: boolean;
+  /** The student showed the hidden framework and suggestions: independence is capped */
+  helpShown?: boolean;
 }): RepResult {
   const s = scoreRep({
     items: args.items,
@@ -76,6 +78,7 @@ export function buildRepResult(args: {
     targetSeconds: args.targetSeconds,
     distractorsPicked: args.distractors?.length ?? 0,
     quiz: args.quiz,
+    independenceCap: args.helpShown ? HELP_INDEPENDENCE_CAP : undefined,
   });
   return {
     caseId: args.caseId,
@@ -93,5 +96,6 @@ export function buildRepResult(args: {
     distractors: args.distractors ?? [],
     transcript: args.transcript,
     entries: args.entries,
+    ...(args.helpShown ? { helpShown: true } : {}),
   };
 }
