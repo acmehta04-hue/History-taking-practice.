@@ -13,7 +13,7 @@ History-taking practice for UK medical students. You drill **one block of a hist
 - **Deep dives:** pick a UKMLA condition instead of a presentation and follow it through four sets: a history where you tag every question (exclude / risk factor / severity), the management ladder (first, second, third line, then choose the drug), a counselling session where the patient asks back, and PSA-style prescribing with interactions, monitoring, data interpretation and viva questions. First deep dive: depression → sertraline.
 - **Viva flashcards:** every viva and PSA question becomes a card. Missed cards come back straight away; remembered ones after 1, 3, 7, 14 and 30 days.
 - **The whole UKMLA syllabus:** all 24 areas of the MLA content map, 131 presentations with the conditions each could be (must-not-miss, core, also consider), and 427 conditions, each with its classic picture and the tests that confirm it. Search it from the Drills tab; every condition has its own page.
-- **Syllabus drills for every area:** a *differentials sprint* (list what a presentation could be, must-not-miss first), *spot the diagnosis* (name a condition from its classic picture, then say how to confirm it), and a *spot the cause* drill for every presentation. Sets rotate through every topic.
+- **Syllabus drills for every area:** a _differentials sprint_ (list what a presentation could be, must-not-miss first), _spot the diagnosis_ (name a condition from its classic picture, then say how to confirm it), and a _spot the cause_ drill for every presentation. Sets rotate through every topic.
 - **Results to interpret:** observations with NEWS2 worked out for you, blood tables with H/L flags and trends, ECG rhythm strips and schematic X-rays.
 - **Follow-up visits:** the same patient comes back. Robert (bowel cancer) returns for his results, with an anastomotic leak on day 5, then with adhesional obstruction eight months later.
 - **Drug drills:** for each drug, a viva (uses, safety, monitoring and results), a counselling session where the patient asks back, and PSA-style prescribing with review questions. A catalogue lists 117 drugs to know.
@@ -24,24 +24,24 @@ It runs on iPhone, Android and the web from one codebase (Expo + React Native).
 
 ## What's in v0.5
 
-| Full history drills | Patients | Drills |
-| --- | --- | --- |
-| Abdominal pain | Appendicitis, cholecystitis, Crohn's, ectopic | HPC · Systems · DH · Ddx · Ix · Mx · Viva |
-| Change in bowel habit | Colorectal cancer, IBS, coeliac disease | HPC · Systems · Background · Ddx · Ix · Mx · Viva · Robert’s journey |
-| Palpitations | Graves', AF + amiodarone thyrotoxicosis, SVT | HPC · Systems · DH · FH/SH · Ddx · Ix · Mx · Viva |
-| Low mood | New depression, SSRI non-adherence, bipolar depression | HPC · Risk · PPH · DH · Ddx · Ix · Mx · Viva |
-| Headache (neuro) | Migraine with aura on the pill, subarachnoid haemorrhage, GCA, IIH | HPC · Red flags · Background · Ddx · Ix · Mx · Viva |
-| Hallucinations and psychosis | First-episode schizophrenia, delirium tremens, postpartum psychosis, Lewy body dementia | HPC · Risk · Background · Ddx · Ix · Mx · Viva |
-| **Deep dive: depression** | Laura, Michael, Tom, plus Jade (19) and Arthur (74) for prescribing | Why? · Ladder · Counsel · PSA |
+| Full history drills          | Patients                                                                                | Drills                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Abdominal pain               | Appendicitis, cholecystitis, Crohn's, ectopic                                           | HPC · Systems · DH · Ddx · Ix · Mx · Viva                            |
+| Change in bowel habit        | Colorectal cancer, IBS, coeliac disease                                                 | HPC · Systems · Background · Ddx · Ix · Mx · Viva · Robert’s journey |
+| Palpitations                 | Graves', AF + amiodarone thyrotoxicosis, SVT                                            | HPC · Systems · DH · FH/SH · Ddx · Ix · Mx · Viva                    |
+| Low mood                     | New depression, SSRI non-adherence, bipolar depression                                  | HPC · Risk · PPH · DH · Ddx · Ix · Mx · Viva                         |
+| Headache (neuro)             | Migraine with aura on the pill, subarachnoid haemorrhage, GCA, IIH                      | HPC · Red flags · Background · Ddx · Ix · Mx · Viva                  |
+| Hallucinations and psychosis | First-episode schizophrenia, delirium tremens, postpartum psychosis, Lewy body dementia | HPC · Risk · Background · Ddx · Ix · Mx · Viva                       |
+| **Deep dive: depression**    | Laura, Michael, Tom, plus Jade (19) and Arthur (74) for prescribing                     | Why? · Ladder · Counsel · PSA                                        |
 
-| Syllabus | |
-| --- | --- |
-| Areas | 24 (the MLA content map), each with a differentials sprint and spot the diagnosis |
-| Presentations | 131, each with its causes and a spot-the-cause drill |
-| Conditions | 427, each with a classic picture and confirming tests |
-| Investigations | 176 |
-| Drug drills | Warfarin, metformin, levothyroxine, prednisolone, methotrexate, alendronic acid, lithium, sodium valproate (viva · counsel · prescribe) |
-| Drugs to know | 117 listed |
+| Syllabus       |                                                                                                                                         |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Areas          | 24 (the MLA content map), each with a differentials sprint and spot the diagnosis                                                       |
+| Presentations  | 131, each with its causes and a spot-the-cause drill                                                                                    |
+| Conditions     | 427, each with a classic picture and confirming tests                                                                                   |
+| Investigations | 176                                                                                                                                     |
+| Drug drills    | Warfarin, metformin, levothyroxine, prednisolone, methotrexate, alendronic acid, lithium, sodium valproate (viva · counsel · prescribe) |
+| Drugs to know  | 117 listed                                                                                                                              |
 
 There are also about 125 viva questions with examiner follow-ups (76 on patients, 48 on drugs), and 19 teaching cards, including NEWS2, headache red flags, migraine, psychosis and alcohol withdrawal.
 
@@ -123,6 +123,7 @@ docs/                     Content guide and roadmap
 ## Ship it
 
 - **Website:** `npm run build:web` creates `dist/`, a static site you can host on Netlify, Vercel, Cloudflare Pages or EAS Hosting (`npx eas-cli deploy`).
+- **One-folder web build:** `npm run build:hosted` creates `dist-hosted/`, a single-bundle version with relative paths that runs from any folder on any static host. This is the version published as the private MVP page on claude.ai.
 - **App stores:** `npx eas-cli build` builds in the cloud (no Mac needed). `npx eas-cli submit` uploads to the stores. You need an Apple Developer account (£79/year) and a Google Play account ($25 once).
 
 ## How the "patient" works today
